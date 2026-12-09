@@ -1,0 +1,26 @@
+model: zai-org/glm-5.3-flash-uncensored
+label:
+  en_US: GLM 5.3 Flash Uncensored
+model_type: llm
+features:
+  - tool-call
+  - multi-tool-call
+  - stream-tool-call
+model_properties:
+  mode: chat
+  context_size: 200000
+parameter_rules:
+  - name: temperature
+    use_template: temperature
+  - name: top_p
+    use_template: top_p
+  - name: max_tokens
+    use_template: max_tokens
+    default: 4096
+    min: 1
+    max: 16384
+pricing:
+  input: "0.096"
+  output: "0.32"
+  unit: "0.000001"
+  currency: USD

@@ -1,0 +1,47 @@
+provider: malibu
+label:
+  en_US: Malibu
+description:
+  en_US: Unified OpenAI-compatible API for uncensored, hardware-attested TEE, and frontier models via https://api.malibu.tech/v1.
+icon_small:
+  en_US: icon_s_en.png
+icon_large:
+  en_US: icon_l_en.png
+background: "#111111"
+help:
+  title:
+    en_US: Get your API Key from Malibu
+  url:
+    en_US: https://malibu.tech/console/keys/?ref=ghdify
+supported_model_types:
+  - llm
+configurate_methods:
+  - predefined-model
+  - customizable-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your Malibu API Key
+    - variable: api_base
+      label:
+        en_US: API Base URL
+      type: text-input
+      required: false
+      default: https://api.malibu.tech/v1
+      placeholder:
+        en_US: https://api.malibu.tech/v1
+models:
+  llm:
+    position: models/llm/_position.yaml
+    predefined:
+      - models/llm/*.yaml
+extra:
+  python:
+    provider_source: provider/malibu.py
+    model_sources:
+      - models/llm/llm.py

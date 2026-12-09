@@ -1,0 +1,29 @@
+version: 0.1.0
+type: plugin
+author: malibu-integrations
+name: malibu
+label:
+  en_US: Malibu
+description:
+  en_US: OpenAI-compatible AI router serving 52+ uncensored, hardware-attested Intel TDX / NVIDIA TEE, and frontier models.
+icon: icon_s_en.png
+resource:
+  memory: 268435456
+  permission:
+    model:
+      enabled: true
+      llm: true
+plugins:
+  models:
+    - provider/malibu.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+created_at: 2026-12-09T00:00:00Z
+privacy: https://malibu.tech/privacy
